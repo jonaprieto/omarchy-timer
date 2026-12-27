@@ -3,6 +3,7 @@
 [![Version](https://badgen.net/github/tag/jonaprieto/omarchy-timer?label=version)](https://github.com/jonaprieto/omarchy-timer/tags)
 [![Omarchy plugin](https://badgen.net/badge/Omarchy/plugin/orange)](https://omarchy.org)
 [![Built with QML](https://badgen.net/badge/built%20with/QML/green)](https://doc.qt.io/qt-6/qtqml-index.html)
+[![License: MIT](https://badgen.net/badge/license/MIT/blue)](LICENSE)
 
 A countdown timer for the [Omarchy](https://omarchy.org) bar.
 
@@ -45,3 +46,7 @@ The restart loads the new code. The card shows the version that is running.
 ## Languages
 
 English and Spanish. To add another, copy `i18n/en.json` to a file named after its language code and translate the values.
+
+## License
+
+[MIT](LICENSE), the same as Omarchy.
