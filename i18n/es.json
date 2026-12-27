@@ -1,0 +1,11 @@
+{
+  "title": "Temporizador",
+  "preset": "%1 min",
+  "custom": "Otro tiempo, en minutos",
+  "start": "Iniciar",
+  "pause": "Pausar",
+  "resume": "Reanudar",
+  "stop": "Detener",
+  "done.title": "Se acabó el tiempo",
+  "done.body": { "one": "Tu temporizador de %1 minuto ha terminado", "other": "Tu temporizador de %1 minutos ha terminado" }
+}

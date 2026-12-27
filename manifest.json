@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "jonaprieto.timer",
+  "name": "Timer",
+  "version": "0.1.0",
+  "author": "jonaprieto",
+  "description": "Countdown timer with 5 to 25 minute presets",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Timer",
+    "description": "Countdown timer with 5 to 25 minute presets",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Timer",
+  "preset": "%1 min",
+  "custom": "Other time, in minutes",
+  "start": "Start",
+  "pause": "Pause",
+  "resume": "Resume",
+  "stop": "Stop",
+  "done.title": "Time's up",
+  "done.body": { "one": "Your %1 minute timer has finished", "other": "Your %1 minute timer has finished" }
+}
