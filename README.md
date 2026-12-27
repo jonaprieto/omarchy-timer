@@ -1,8 +1,8 @@
 # Omarchy Timer
 
-[![Version](https://img.shields.io/github/v/tag/jonaprieto/omarchy-timer?label=version&sort=semver)](https://github.com/jonaprieto/omarchy-timer/tags)
-[![Omarchy plugin](https://img.shields.io/badge/Omarchy-plugin-ff9e0f)](https://omarchy.org)
-[![Built with QML](https://img.shields.io/badge/built%20with-QML-41cd52?logo=qt&logoColor=white)](https://doc.qt.io/qt-6/qtqml-index.html)
+[![Version](https://badgen.net/github/tag/jonaprieto/omarchy-timer?label=version)](https://github.com/jonaprieto/omarchy-timer/tags)
+[![Omarchy plugin](https://badgen.net/badge/Omarchy/plugin/orange)](https://omarchy.org)
+[![Built with QML](https://badgen.net/badge/built%20with/QML/green)](https://doc.qt.io/qt-6/qtqml-index.html)
 
 A countdown timer for the [Omarchy](https://omarchy.org) bar.
 
