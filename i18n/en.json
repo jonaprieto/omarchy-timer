@@ -8,5 +8,8 @@
   "stop": "Stop",
   "quit": "Quit",
   "done.title": "Time's up",
-  "done.body": { "one": "Your %1 minute timer has finished", "other": "Your %1 minute timer has finished" }
+  "done.body": {
+    "one": "Your %1 minute timer has finished",
+    "other": "Your %1 minute timer has finished"
+  }
 }

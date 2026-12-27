@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -55,9 +57,12 @@ BarWidget {
     stateFile.writeAdapter()
   }
 
-  function start(minutes) { save(minutes * 60000, 0, Date.now() + minutes * 60000) }
+  function start(minutes) {
+    save(minutes * 60000, 0, Date.now() + minutes * 60000)
+  }
   function startCustom() {
-    if (!customField.acceptableInput) return
+    if (!customField.acceptableInput)
+      return
     start(Number(customField.text))
   }
 
@@ -67,15 +72,20 @@ BarWidget {
     customField.text = String(Math.max(1, Math.min(999, minutes)))
   }
 
-  function stop() { save(0, 0, 0) }
+  function stop() {
+    save(0, 0, 0)
+  }
 
   function togglePause() {
-    if (running) save(totalMs, Math.max(1, endsAt - Date.now()), 0)
-    else if (active) save(totalMs, 0, Date.now() + pausedMs)
+    if (running)
+      save(totalMs, Math.max(1, endsAt - Date.now()), 0)
+    else if (active)
+      save(totalMs, 0, Date.now() + pausedMs)
   }
 
   function finish() {
-    if (!bar || bar.moduleWidgets(moduleName)[0] !== root) return
+    if (!bar || bar.moduleWidgets(moduleName)[0] !== root)
+      return
     var minutes = Math.round(totalMs / 60000)
     var body = strings.tn("done.body", minutes).arg(Commons.I18n.formatNumber(minutes))
     stop()
@@ -92,7 +102,10 @@ BarWidget {
 
   onEndsAtChanged: now = Date.now()
 
-  Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
+  Commons.Translations {
+    id: strings
+    directory: Qt.resolvedUrl("i18n")
+  }
 
   FileView {
     id: stateFile
@@ -115,7 +128,8 @@ BarWidget {
     interval: Math.max(1, root.leftMs % 1000 || 1000)
     onTriggered: {
       root.now = Date.now()
-      if (root.leftMs === 0) root.finish()
+      if (root.leftMs === 0)
+        root.finish()
     }
   }
 
@@ -123,14 +137,15 @@ BarWidget {
     id: button
     anchors.fill: parent
     bar: root.bar
-    text: !root.active ? "󰔛"
-      : root.vertical ? root.clockText("\n")
-      : (root.running ? "󰔛 " : "󰏤 ") + root.clockText(":")
+    text: !root.active ? "󰔛" : root.vertical ? root.clockText("\n") : (root.running ? "󰔛 " : "󰏤 ") + root.clockText(":")
     tooltipText: strings.t("title")
-    onPressed: function(mouseButton) {
-      if (mouseButton === Qt.RightButton) root.toggleMenu()
-      else if (root.opened) root.close()
-      else root.open()
+    onPressed: function (mouseButton) {
+      if (mouseButton === Qt.RightButton)
+        root.toggleMenu()
+      else if (root.opened)
+        root.close()
+      else
+        root.open()
     }
   }
 
@@ -273,8 +288,12 @@ BarWidget {
             horizontalAlignment: TextInput.AlignHCenter
             text: "30"
             inputMethodHints: Qt.ImhDigitsOnly
-            validator: IntValidator { bottom: 1; top: 999 }
-            onActiveFocusChanged: if (activeFocus) selectAll()
+            validator: IntValidator {
+              bottom: 1
+              top: 999
+            }
+            onActiveFocusChanged: if (activeFocus)
+              selectAll()
             onAccepted: root.startCustom()
             Keys.onEscapePressed: root.close()
           }
