@@ -18,13 +18,34 @@ BarWidget {
   property alias endsAt: saved.endsAt
   property real now: Date.now()
   property bool popupOpen: false
+  property bool menuOpen: false
 
   readonly property bool active: totalMs > 0
   readonly property bool running: endsAt > 0
   readonly property real leftMs: running ? Math.max(0, endsAt - now) : pausedMs
   readonly property int leftSeconds: Math.ceil(leftMs / 1000)
 
-  function close() { popupOpen = false }
+  function close() {
+    popupOpen = false
+    menuOpen = false
+  }
+
+  function toggleMenu() {
+    var opening = !menuOpen
+    close()
+    menuOpen = opening
+  }
+
+  function togglePopup() {
+    var opening = !popupOpen
+    close()
+    popupOpen = opening
+  }
+
+  function quit() {
+    stop()
+    bar.run("omarchy plugin disable " + moduleName)
+  }
 
   function save(total, paused, end) {
     now = Date.now()
@@ -101,8 +122,50 @@ BarWidget {
       : (root.running ? "󰔛 " : "󰏤 ") + root.clockText(":")
     tooltipText: strings.t("title")
     onPressed: function(mouseButton) {
-      if (mouseButton === Qt.RightButton) root.togglePause()
-      else root.popupOpen = !root.popupOpen
+      if (mouseButton === Qt.RightButton) root.toggleMenu()
+      else root.togglePopup()
+    }
+  }
+
+  PopupCard {
+    id: menu
+    anchorItem: root
+    bar: root.bar
+    owner: root
+    open: root.menuOpen
+    padding: Style.space(8)
+    contentWidth: menu.fittedContentWidth(Style.space(160))
+    contentHeight: menu.fittedContentHeight(menuColumn.implicitHeight)
+
+    Column {
+      id: menuColumn
+      width: parent.width
+
+      PopupMenuRow {
+        visible: root.active
+        text: strings.t(root.running ? "pause" : "resume")
+        onTriggered: {
+          root.close()
+          root.togglePause()
+        }
+      }
+
+      PopupMenuRow {
+        visible: root.active
+        text: strings.t("stop")
+        onTriggered: {
+          root.close()
+          root.stop()
+        }
+      }
+
+      PopupMenuRow {
+        text: strings.t("quit")
+        onTriggered: {
+          root.close()
+          root.quit()
+        }
+      }
     }
   }
 
