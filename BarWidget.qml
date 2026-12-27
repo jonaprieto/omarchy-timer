@@ -11,13 +11,14 @@ BarWidget {
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
 
+  readonly property string version: "0.3.0"
   readonly property var presets: [5, 10, 15, 20, 25]
 
   property alias totalMs: saved.totalMs
   property alias pausedMs: saved.pausedMs
   property alias endsAt: saved.endsAt
   property real now: Date.now()
-  property bool popupOpen: false
+  property bool opened: false
   property bool menuOpen: false
 
   readonly property bool active: totalMs > 0
@@ -26,7 +27,7 @@ BarWidget {
   readonly property int leftSeconds: Math.ceil(leftMs / 1000)
 
   function close() {
-    popupOpen = false
+    opened = false
     menuOpen = false
   }
 
@@ -36,10 +37,9 @@ BarWidget {
     menuOpen = opening
   }
 
-  function togglePopup() {
-    var opening = !popupOpen
+  function open() {
     close()
-    popupOpen = opening
+    opened = true
   }
 
   function quit() {
@@ -59,8 +59,14 @@ BarWidget {
   function startCustom() {
     if (!customField.acceptableInput) return
     start(Number(customField.text))
-    customField.clear()
   }
+
+  function stepCustom(direction) {
+    var steps = Number(customField.text) / 5
+    var minutes = (direction > 0 ? Math.floor(steps) + 1 : Math.ceil(steps) - 1) * 5
+    customField.text = String(Math.max(1, Math.min(999, minutes)))
+  }
+
   function stop() { save(0, 0, 0) }
 
   function togglePause() {
@@ -123,7 +129,8 @@ BarWidget {
     tooltipText: strings.t("title")
     onPressed: function(mouseButton) {
       if (mouseButton === Qt.RightButton) root.toggleMenu()
-      else root.togglePopup()
+      else if (root.opened) root.close()
+      else root.open()
     }
   }
 
@@ -174,7 +181,7 @@ BarWidget {
     anchorItem: root
     bar: root.bar
     owner: root
-    open: root.popupOpen
+    open: root.opened
     contentWidth: popup.fittedContentWidth(Style.space(360))
     contentHeight: popup.fittedContentHeight(column.implicitHeight)
     focusTarget: customField
@@ -231,32 +238,65 @@ BarWidget {
         }
       }
 
-      Row {
-        id: customRow
+      Column {
         width: parent.width
         spacing: Style.space(6)
 
-        TextField {
-          id: customField
-          width: customRow.width - customRow.spacing - customStart.width
-          height: customStart.height
-          foreground: Commons.Color.popups.text
-          placeholderText: strings.t("custom")
-          inputMethodHints: Qt.ImhDigitsOnly
-          validator: IntValidator { bottom: 1; top: 999 }
-          onAccepted: root.startCustom()
-          Keys.onEscapePressed: root.close()
+        Text {
+          textFormat: Text.PlainText
+          anchors.left: parent.left
+          text: strings.t("custom")
+          color: Commons.Color.popups.text
+          opacity: 0.7
+          font.family: Style.font.family
+          font.pixelSize: Style.font.bodySmall
         }
 
-        Button {
-          id: customStart
-          bordered: true
-          foreground: Commons.Color.popups.text
-          enabled: customField.acceptableInput
-          opacity: enabled ? 1 : 0.4
-          iconText: "󰐊"
-          text: strings.t("start")
-          onClicked: root.startCustom()
+        Row {
+          id: customRow
+          width: parent.width
+          spacing: Style.space(6)
+
+          Button {
+            id: customLess
+            bordered: true
+            foreground: Commons.Color.popups.text
+            text: "−"
+            onClicked: root.stepCustom(-1)
+          }
+
+          TextField {
+            id: customField
+            width: customRow.width - customRow.spacing * 3 - customLess.width - customMore.width - customStart.width
+            height: customStart.height
+            foreground: Commons.Color.popups.text
+            horizontalAlignment: TextInput.AlignHCenter
+            text: "30"
+            inputMethodHints: Qt.ImhDigitsOnly
+            validator: IntValidator { bottom: 1; top: 999 }
+            onActiveFocusChanged: if (activeFocus) selectAll()
+            onAccepted: root.startCustom()
+            Keys.onEscapePressed: root.close()
+          }
+
+          Button {
+            id: customMore
+            bordered: true
+            foreground: Commons.Color.popups.text
+            text: "+"
+            onClicked: root.stepCustom(1)
+          }
+
+          Button {
+            id: customStart
+            bordered: true
+            foreground: Commons.Color.popups.text
+            enabled: customField.acceptableInput
+            opacity: enabled ? 1 : 0.4
+            iconText: "󰐊"
+            text: strings.t("start")
+            onClicked: root.startCustom()
+          }
         }
       }
 
@@ -284,6 +324,16 @@ BarWidget {
           text: strings.t("stop")
           onClicked: root.stop()
         }
+      }
+
+      Text {
+        textFormat: Text.PlainText
+        anchors.right: parent.right
+        text: "v" + root.version
+        color: Commons.Color.popups.text
+        opacity: 0.5
+        font.family: Style.font.family
+        font.pixelSize: Style.font.caption
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "title": "Temporizador",
   "preset": "%1 min",
-  "custom": "Otro tiempo, en minutos",
+  "custom": "Tu propio tiempo, en minutos",
   "start": "Iniciar",
   "pause": "Pausar",
   "resume": "Reanudar",

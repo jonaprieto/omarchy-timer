@@ -1,7 +1,7 @@
 {
   "title": "Timer",
   "preset": "%1 min",
-  "custom": "Other time, in minutes",
+  "custom": "Your own time, in minutes",
   "start": "Start",
   "pause": "Pause",
   "resume": "Resume",
