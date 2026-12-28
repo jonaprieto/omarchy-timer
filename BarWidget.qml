@@ -13,7 +13,7 @@ BarWidget {
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
 
-  readonly property string version: "0.3.0"
+  readonly property string version: "0.3.1"
   readonly property var presets: [5, 10, 15, 20, 25]
 
   property alias totalMs: saved.totalMs
