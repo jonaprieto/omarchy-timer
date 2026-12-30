@@ -7,7 +7,7 @@
 
 A countdown timer for the [Omarchy](https://omarchy.org) bar.
 
-<img src="preview.png" alt="The timer card, with 18:42 left on a 25 minute timer" width="405">
+<img src="preview.png" alt="The timer in the bar and its card, with 18:43 left of 25 minutes" width="525">
 
 ## Install
 
