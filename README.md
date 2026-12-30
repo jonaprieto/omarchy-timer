@@ -7,7 +7,7 @@
 
 A countdown timer for the [Omarchy](https://omarchy.org) bar.
 
-<img src="screenshot.png" alt="The timer card, with 18:42 left on a 25 minute timer" width="405">
+<img src="preview.png" alt="The timer card, with 18:42 left on a 25 minute timer" width="405">
 
 ## Install
 
@@ -42,6 +42,12 @@ omarchy restart shell
 ```
 
 The restart loads the new code. The card shows the version that is running.
+
+## Remove
+
+```bash
+omarchy plugin remove jonaprieto.timer
+```
 
 ## Languages
 
